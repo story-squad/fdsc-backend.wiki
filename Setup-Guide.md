@@ -20,6 +20,8 @@ Back End Setup Guide
       AWS_SECRET_KEY='THE_EMAIL_AND_IMAGE_UPLOAD_SERVICE_AWS_SECRET_KEY'
       GOOGLE_APPLICATION_CREDENTIALS='THE_GOOGLE_CLOUD_VISION_SERVICE_ACCOUNT_API_INFORMATION'
       BE_ENV=development
+      ADMIN_USERNAME=admin
+      ADMIN_PASSWORD=password
       ```
 
 4. Run migrations and seeds using the following commands:
