@@ -1,4 +1,4 @@
-# Database Schema
+# Tables
 
 ### admin
 | column | type | notes |
