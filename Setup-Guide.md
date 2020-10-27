@@ -28,50 +28,12 @@ Back End Setup Guide
       - ```npm run latest```
       - ```npm run seed```
 
-5. Install Python dependencies ```pipenv install```  
-   This will convert the requirements.txt to Pipfile and Pipfile.lock, these should be in the .gitignore and should not be uploaded to Github.
-
-6. Start backend ```npm run go```
-
-### Pipenv Issues
-### Getting Started with Python
-
-> Please follow this written tutorial to Install Python (latest version) pip and pipenv included - > https://github.com/LambdaSchool/CS-Wiki/wiki/Installing-Python-3-and-pipenv
->
-> 
->
-> After Installing Python open Powershell / your preferred terminal other than GitBash and ensure you receive a version response for the following commands:
->
-> 1. ```
->    $ python3 --version OR python --version
->    ```
->
-> 2. ```
->    $ pipenv --version
->    ```
->
->    If you receive an error message for pipenv such as the one below you will need to follow the next set of numbered sets.
->
-> ```json
-> pipenv : The term 'pipenv' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
-> spelling of the name, or if a path was included, verify that the path is correct and try again.
-> At line:1 char:1
-> 
-> + pipenv install
-> ```
->
-> 1. Run Powershell as ADMIN
-> 2. run `$ pip uninstall pipenv ` then run `$ pip install pipenv`
-> 3. Inside of a non-ADMIN Powershell run `$ pipenv --version` to ensure it installed properly.
->
-> You may now continue to run `$ pipenv install` in the repositories root directory.
-
+5. Start backend ```npm run start``` - nodemon can be used, but may crash during image-upload from the Google-Vision library.
 
 ### Useful Commands
--   **npm run server** to start the local server with auto restart on change
--   **npm run go** to start the local server in the Python virtual environment with environment variables
--   **npm run start** to start production version
+-   **npm run server/go** to start the local server with auto restart on change - (May crash on image uploads)
+-   **npm run start** to start production version (Regular node)
 -   **npm run rollback** revert running most recent migration(s)
 -   **npm run latest** migrate database to the latest schema
 -   **npm run seed** wipe database and write seed data
--   **npm run dev** wipe the database, migrate latest, run seeds, and start development server in python virtual environment
+-   **npm run dev** wipe the database, migrate latest, run seeds
