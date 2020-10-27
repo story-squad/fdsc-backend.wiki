@@ -1,6 +1,6 @@
-Back End Setup Guide
+# Back End Setup Guide
 
-1. Clone BE repository and run ```npm install``` to install all required dependencies
+1. Clone BE repository and run ```npm install -D``` to install all required dependencies
 
 2. Create Docker PostgreSQL container. Skip this step if you have already installed PostgreSQL/pgAdmin locally.
       - Use ```docker pull postgres:12.1-alpine``` to download image.  
@@ -10,12 +10,12 @@ Back End Setup Guide
         (12.1-alpine is the current version as of 3.12.20.  
         It may be a different version now. Use the above link to check version and change run command as needed)
 
-3. Add the following environment variables in a .env file:
+3. Add the following environment variables in a .env file, Note that the DATABASE_URL needs to match your local database settings, _protocol://username:password@address:port/postgres_
       ```
       PORT=5000
       JWT_SECRET=Its a secret (example - create your own)
       SECRET_SIGNATURE=Its a secret (example - create your own)
-      DATABASE_URL=postgresql://postgres:1234@localhost:5432/postgres
+      DATABASE_URL=postgresql://postgres:1234@localhost:5432/postgres 
       AWS_ACCESS_KEY='THE_EMAIL_AND_IMAGE_UPLOAD_SERVICE_AWS_ACCESS_KEY'
       AWS_SECRET_KEY='THE_EMAIL_AND_IMAGE_UPLOAD_SERVICE_AWS_SECRET_KEY'
       GOOGLE_APPLICATION_CREDENTIALS='THE_GOOGLE_CLOUD_VISION_SERVICE_ACCOUNT_API_INFORMATION'
@@ -28,7 +28,18 @@ Back End Setup Guide
       - ```npm run latest```
       - ```npm run seed```
 
-5. Start backend ```npm run start``` - nodemon can be used, but may crash during image-upload from the Google-Vision library.
+5. Start backend ```npm start``` - nodemon can be used, but may crash during image-upload from the Google-Vision library.
+
+### Need a prompt immediately?
+
+These instructions will help you quickly edit the database to get an active-prompt so you can submit ASAP without running the startGame function. _(Due to the S3 Security settings, you cannot submit an image locally without letting us know so we can add your information!)_
+
+1. Navigate to PGAdmin
+2. Under the database, open tables, then view all rows for `prompts`
+3. Set one prompt to `active=true` (for this example set prompt id 6) and click save (the table icon)
+4. Right click the prompt_queue table and open "Query-Tool"
+5. In the textbox, write: `UPDATE prompt_queue SET queue = '6';` and click the play button.
+6. You should now have an active-prompt to submit to
 
 ### Useful Commands
 -   **npm run server/go** to start the local server with auto restart on change - (May crash on image uploads)
