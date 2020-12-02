@@ -20,8 +20,6 @@
       AWS_SECRET_KEY='THE_EMAIL_AND_IMAGE_UPLOAD_SERVICE_AWS_SECRET_KEY'
       GOOGLE_APPLICATION_CREDENTIALS='THE_GOOGLE_CLOUD_VISION_SERVICE_ACCOUNT_API_INFORMATION'
       BE_ENV=development
-      ADMIN_USERNAME=admin
-      ADMIN_PASSWORD=password
       ```
 
 4. Run migrations and seeds using the following commands:
@@ -40,6 +38,10 @@ These instructions will help you quickly edit the database to get an active-prom
 4. Right click the prompt_queue table and open "Query-Tool"
 5. In the textbox, write: `UPDATE prompt_queue SET queue = '6';` and click the play button.
 6. You should now have an active-prompt to submit to
+
+### Adding an administrator
+
+For an account to have administrative route permissions, they must exist in the _admins_ table. This table does not have an index, so you must query the id in similar to the following: `INSERT INTO users (uid) VALUES (<uid>)` which will then allow <uid> signed tokens from that user to have access to admin-restricted routes.
 
 ### Useful Commands
 -   **npm run server/go** to start the local server with auto restart on change - (May crash on image uploads)
