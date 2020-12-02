@@ -41,7 +41,7 @@ These instructions will help you quickly edit the database to get an active-prom
 
 ### Adding an administrator
 
-For an account to have administrative route permissions, they must exist in the _admins_ table. This table does not have an index, so you must query the id in similar to the following: `INSERT INTO users (uid) VALUES (<uid>)` which will then allow <uid> signed tokens from that user to have access to admin-restricted routes.
+For an account to have administrative route permissions, they must exist in the _admins_ table. This table does not have an index, so you must query the id in similar to the following: `INSERT INTO admins (uid) VALUES (<uid>)` which will then allow <uid> signed tokens from that user to have access to admin-restricted routes.
 
 ### Useful Commands
 -   **npm run server/go** to start the local server with auto restart on change - (May crash on image uploads)
