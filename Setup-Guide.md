@@ -20,6 +20,8 @@
       AWS_SECRET_KEY='THE_EMAIL_AND_IMAGE_UPLOAD_SERVICE_AWS_SECRET_KEY'
       GOOGLE_APPLICATION_CREDENTIALS='THE_GOOGLE_CLOUD_VISION_SERVICE_ACCOUNT_API_INFORMATION'
       BE_ENV=development
+      DS_API_URL=DS API URL
+      DS_API_KEY=DS API Key
       ```
 
 4. Run migrations and seeds using the following commands:
